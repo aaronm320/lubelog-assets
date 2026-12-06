@@ -1,0 +1,596 @@
+/*
+ * LubeLogger theme: "Apple"
+ * Inspired by an Apple.com design analysis:
+ *   - one interactive color (Action Blue #0066cc, Sky Blue #2997ff on dark)
+ *   - near-black ink #1d1d1f, parchment #f5f5f7, near-black tiles #272729
+ *   - pill-shaped buttons and inputs, 18px cards, hairline borders
+ *   - no shadows on UI chrome, no gradients, frosted sticky bars
+ *   - SF Pro (system-ui) with Inter as the off-Apple fallback
+ *   - press state = scale(0.95)
+ * Built on Bootstrap 5.3 CSS variables, keyed on html[data-bs-theme].
+ */
+
+/* =========================================================
+   Shared tokens
+   html:root (not plain html) so these beat Bootstrap's own
+   ":root, [data-bs-theme=light]" block on specificity.
+   ========================================================= */
+html:root {
+    --ap-font-display: "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    --ap-font-text: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    --ap-radius-sm: 8px;
+    --ap-radius-md: 11px;
+    --ap-radius-lg: 18px;
+    --ap-radius-pill: 9999px;
+
+    --bs-font-sans-serif: var(--ap-font-text);
+    --bs-body-font-family: var(--ap-font-text);
+    --bs-body-font-size: 1.0625rem;   /* 17px, Apple's body size */
+    --bs-body-line-height: 1.47;
+
+    --bs-border-radius: var(--ap-radius-md);
+    --bs-border-radius-sm: var(--ap-radius-sm);
+    --bs-border-radius-lg: var(--ap-radius-lg);
+    --bs-border-radius-xl: var(--ap-radius-lg);
+    --bs-border-radius-xxl: var(--ap-radius-lg);
+    --bs-border-radius-pill: var(--ap-radius-pill);
+
+    /* Elevation comes from surface color, not shadows */
+    --bs-box-shadow: none;
+    --bs-box-shadow-sm: none;
+    --bs-box-shadow-lg: none;
+    --bs-box-shadow-inset: none;
+
+    /* Same mapping in both modes; the --ap-* values change per mode below */
+    --bs-primary: var(--ap-primary);
+    --bs-primary-rgb: var(--ap-primary-rgb);
+    --bs-body-color: var(--ap-ink);
+    --bs-body-color-rgb: var(--ap-ink-rgb);
+    --bs-body-bg: var(--ap-parchment);
+    --bs-heading-color: var(--ap-ink);
+    --bs-link-color: var(--ap-primary);
+    --bs-link-color-rgb: var(--ap-primary-rgb);
+    --bs-link-hover-color: var(--ap-primary);
+    --bs-link-hover-color-rgb: var(--ap-primary-rgb);
+    --bs-border-color: var(--ap-hairline);
+}
+
+/* =========================================================
+   Light mode
+   ========================================================= */
+html[data-bs-theme="light"] {
+    --ap-primary: #0066cc;
+    --ap-primary-rgb: 0, 102, 204;
+    --ap-primary-press: #0058b0;
+    --ap-focus: #0071e3;
+    --ap-ink: #1d1d1f;
+    --ap-ink-rgb: 29, 29, 31;
+    --ap-hairline: #e0e0e0;
+    --ap-canvas: #ffffff;
+    --ap-parchment: #f5f5f7;
+    --ap-pearl: #fafafc;
+    --ap-frost: rgba(245, 245, 247, 0.8);
+
+    --bs-primary-text-emphasis: #00468c;
+    --bs-primary-bg-subtle: #e8f1fb;
+    --bs-primary-border-subtle: #b3d1f0;
+
+    --bs-body-bg-rgb: 245, 245, 247;
+    --bs-emphasis-color: #000000;
+    --bs-emphasis-color-rgb: 0, 0, 0;
+
+    --bs-secondary-color: rgba(29, 29, 31, 0.6);
+    --bs-secondary-bg: #e8e8ed;
+    --bs-secondary-bg-subtle: #f0f0f2;
+    --bs-secondary-text-emphasis: #333333;
+    --bs-tertiary-color: rgba(29, 29, 31, 0.45);
+    --bs-tertiary-bg: var(--ap-pearl);
+
+    --bs-border-color-translucent: rgba(0, 0, 0, 0.08);
+
+    --bs-form-valid-color: #248a3d;
+    --bs-form-valid-border-color: #248a3d;
+    --bs-form-invalid-color: #d70015;
+    --bs-form-invalid-border-color: #d70015;
+    --bs-focus-ring-color: rgba(0, 113, 227, 0.35);
+}
+
+/* =========================================================
+   Dark mode
+   ========================================================= */
+html[data-bs-theme="dark"] {
+    --ap-primary: #2997ff;
+    --ap-primary-rgb: 41, 151, 255;
+    --ap-primary-press: #1a7fe0;
+    --ap-focus: #2997ff;
+    --ap-ink: #f5f5f7;
+    --ap-ink-rgb: 245, 245, 247;
+    --ap-hairline: #3a3a3c;
+    --ap-canvas: #272729;      /* tile 1: cards, modals */
+    --ap-parchment: #161617;   /* page */
+    --ap-pearl: #2a2a2c;       /* tile 2: secondary surfaces */
+    --ap-frost: rgba(22, 22, 23, 0.8);
+
+    --bs-primary-text-emphasis: #7cc0ff;
+    --bs-primary-bg-subtle: #0a2440;
+    --bs-primary-border-subtle: #0f4a85;
+
+    --bs-body-bg-rgb: 22, 22, 23;
+    --bs-emphasis-color: #ffffff;
+    --bs-emphasis-color-rgb: 255, 255, 255;
+
+    --bs-secondary-color: #cccccc;
+    --bs-secondary-bg: #2a2a2c;
+    --bs-secondary-bg-subtle: #252527;
+    --bs-secondary-text-emphasis: #d2d2d7;
+    --bs-tertiary-color: #86868b;
+    --bs-tertiary-bg: #1d1d1f;
+
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.1);
+
+    --bs-form-valid-color: #30d158;
+    --bs-form-valid-border-color: #30d158;
+    --bs-form-invalid-color: #ff453a;
+    --bs-form-invalid-border-color: #ff453a;
+    --bs-focus-ring-color: rgba(41, 151, 255, 0.4);
+}
+
+/* =========================================================
+   Typography
+   ========================================================= */
+body {
+    font-family: var(--ap-font-text);
+    letter-spacing: -0.374px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6, .display-7 {
+    font-family: var(--ap-font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+}
+
+h4, h5, h6, .h4, .h5, .h6 {
+    line-height: 1.19;
+    letter-spacing: -0.2px;
+}
+
+strong, b { font-weight: 600; }
+
+small, .small, .form-text, .text-muted, .text-body-secondary {
+    letter-spacing: -0.224px;
+}
+
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+.btn:hover, .nav-link:hover, .dropdown-item:hover { text-decoration: none; }
+
+/* =========================================================
+   Buttons: pills, single blue, press = scale(0.95)
+   ========================================================= */
+.btn {
+    border-radius: var(--ap-radius-pill);
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    box-shadow: none !important;
+    transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active { transform: scale(0.95); }
+
+.btn:focus-visible {
+    outline: 2px solid var(--ap-focus);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--ap-primary);
+    --bs-btn-border-color: var(--ap-primary);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--ap-primary-press);
+    --bs-btn-hover-border-color: var(--ap-primary-press);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--ap-primary-press);
+    --bs-btn-active-border-color: var(--ap-primary-press);
+    --bs-btn-disabled-color: #ffffff;
+    --bs-btn-disabled-bg: var(--ap-primary);
+    --bs-btn-disabled-border-color: var(--ap-primary);
+}
+
+/* Ghost pill: the second CTA */
+.btn-outline-primary {
+    --bs-btn-color: var(--ap-primary);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--ap-primary);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--ap-primary);
+    --bs-btn-hover-border-color: var(--ap-primary);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--ap-primary-press);
+    --bs-btn-active-border-color: var(--ap-primary-press);
+    --bs-btn-disabled-color: var(--ap-primary);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--ap-primary);
+}
+
+/* Pearl capsule: neutral secondary actions */
+.btn-secondary,
+.btn-light,
+.btn-outline-secondary,
+.btn-adaptive {
+    --bs-btn-color: var(--ap-ink);
+    --bs-btn-bg: var(--ap-pearl);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--ap-ink);
+    --bs-btn-hover-bg: var(--bs-secondary-bg);
+    --bs-btn-hover-border-color: var(--bs-border-color);
+    --bs-btn-active-color: var(--ap-ink);
+    --bs-btn-active-bg: var(--bs-secondary-bg);
+    --bs-btn-active-border-color: var(--bs-border-color);
+    --bs-btn-disabled-color: var(--bs-tertiary-color);
+    --bs-btn-disabled-bg: var(--ap-pearl);
+    --bs-btn-disabled-border-color: var(--bs-border-color);
+}
+
+/* Dark utility rect */
+.btn-dark {
+    --bs-btn-bg: #1d1d1f;
+    --bs-btn-border-color: #1d1d1f;
+    --bs-btn-hover-bg: #333336;
+    --bs-btn-hover-border-color: #333336;
+    --bs-btn-active-bg: #000000;
+    --bs-btn-active-border-color: #000000;
+    border-radius: var(--ap-radius-sm);
+}
+
+.btn-link {
+    --bs-btn-color: var(--ap-primary);
+    --bs-btn-hover-color: var(--ap-primary);
+    --bs-btn-active-color: var(--ap-primary-press);
+    text-decoration: none;
+}
+
+.btn-close {
+    --bs-btn-close-opacity: 0.55;
+    --bs-btn-close-hover-opacity: 0.85;
+    --bs-btn-close-focus-shadow: 0 0 0 2px var(--ap-focus);
+    border-radius: var(--ap-radius-pill);
+}
+
+/* =========================================================
+   Forms: pill inputs with hairline borders
+   ========================================================= */
+.form-control,
+.form-select {
+    background-color: var(--ap-canvas);
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--ap-radius-md);
+    box-shadow: none;
+}
+
+input.form-control:not([type="file"]),
+.form-select {
+    border-radius: var(--ap-radius-pill);
+    padding-left: 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--ap-focus);
+    box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+
+/* Input groups: square inner corners, pill outer corners.
+   !important so the pill rule above can't round the inner corners. */
+.input-group > .form-control,
+.input-group > .form-select,
+.input-group > .btn,
+.input-group > .input-group-text {
+    border-radius: 0 !important;
+}
+.input-group > :first-child {
+    border-top-left-radius: var(--ap-radius-pill) !important;
+    border-bottom-left-radius: var(--ap-radius-pill) !important;
+}
+.input-group > :last-child {
+    border-top-right-radius: var(--ap-radius-pill) !important;
+    border-bottom-right-radius: var(--ap-radius-pill) !important;
+}
+.input-group-text {
+    background-color: var(--bs-secondary-bg);
+    border-color: var(--bs-border-color-translucent);
+}
+
+.form-check-input:checked {
+    background-color: var(--ap-primary);
+    border-color: var(--ap-primary);
+}
+.form-check-input:focus {
+    border-color: var(--ap-focus);
+    box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+.form-switch .form-check-input:checked {
+    background-color: #34c759; /* iOS switch green */
+    border-color: #34c759;
+}
+.form-range::-webkit-slider-thumb { background-color: var(--ap-primary); }
+.form-range::-moz-range-thumb { background-color: var(--ap-primary); }
+
+/* Option chips (btn-check groups) */
+.btn-check + .btn,
+.btn-check + .btn:hover {
+    background-color: var(--ap-canvas);
+    color: var(--ap-ink);
+    border: 1px solid var(--bs-border-color);
+}
+.btn-check:checked + .btn {
+    background-color: var(--ap-canvas);
+    color: var(--ap-ink);
+    border: 2px solid var(--ap-focus);
+    /* 1px less padding offsets the thicker border, so chips don't jump */
+    padding: calc(var(--bs-btn-padding-y) - 1px) calc(var(--bs-btn-padding-x) - 1px);
+}
+
+/* =========================================================
+   Surfaces: cards, modals, dropdowns, tables
+   ========================================================= */
+.card,
+.taskCard,
+.kiosk-card {
+    background-color: var(--ap-canvas);
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--ap-radius-lg);
+    box-shadow: none;
+}
+.card-header,
+.card-footer {
+    background-color: transparent;
+    border-color: var(--bs-border-color-translucent);
+}
+.card > img,
+.card-img-top {
+    border-top-left-radius: var(--ap-radius-lg);
+    border-top-right-radius: var(--ap-radius-lg);
+}
+
+/* The one allowed shadow: product (vehicle) imagery */
+.garage-item img,
+.lubelogger-vehicle-logo {
+    filter: drop-shadow(3px 5px 15px rgba(0, 0, 0, 0.22));
+}
+/* Homepage vehicle images: fixed 200px height, scaled without stretching */
+.garage-item img {
+    height: 200px !important;
+    width: 100%;
+    object-fit: contain; /* keeps the photo's proportions at the fixed height */
+}
+/* Homepage: the .garage-item wrapper has no styling and no hover effect */
+.garage-item,
+.garage-item:hover,
+.garage-active {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+/* Homepage vehicle cards: border always, no background at rest... */
+.garage-item .card {
+    background-color: transparent !important;
+    border: 1px solid var(--bs-border-color-translucent) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+/* ...background appears when the card itself is hovered */
+.garage-item .card:hover {
+    background-color: var(--ap-canvas) !important;
+}
+
+.modal-content {
+    background-color: var(--ap-canvas);
+    border: none;
+    border-radius: var(--ap-radius-lg);
+    box-shadow: none;
+}
+.modal-header,
+.modal-footer { border-color: var(--bs-border-color-translucent); }
+.modal-title { font-family: var(--ap-font-display); font-weight: 600; }
+.modal-backdrop.show { opacity: 0.4; }
+
+.swal2-popup.swal2-modal {
+    border-radius: var(--ap-radius-lg) !important;
+    background: var(--ap-canvas) !important;
+    color: var(--ap-ink) !important;
+    font-family: var(--ap-font-text) !important;
+}
+.swal2-styled { border-radius: var(--ap-radius-pill) !important; box-shadow: none !important; }
+.swal2-styled.swal2-confirm { background-color: var(--ap-primary) !important; }
+
+/* Dropdown background and blur come from "Frosted surfaces" below */
+.dropdown-menu {
+    border: 1px solid var(--bs-border-color-translucent);
+    border-radius: var(--ap-radius-md);
+    padding: 6px;
+}
+.dropdown-item {
+    border-radius: var(--ap-radius-sm);
+    padding: 6px 12px;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--bs-secondary-bg);
+    color: var(--ap-ink);
+}
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: var(--ap-primary);
+    color: #ffffff;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--bs-border-color-translucent);
+    --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.025);
+    --bs-table-hover-bg: rgba(var(--ap-primary-rgb), 0.06);
+    --bs-table-active-bg: rgba(var(--ap-primary-rgb), 0.1);
+    font-size: 0.9375rem; /* keep data-dense tables readable */
+    letter-spacing: -0.224px;
+}
+.table > thead th {
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+/* Sticky table headers: frosted bar, like the sticky nav.
+   The background goes on the cells because Bootstrap paints table
+   backgrounds per cell; the inset hairline replaces the bottom border,
+   which doesn't travel with sticky cells in a collapsed-border table.
+   (Frosted background and blur: see "Frosted surfaces" below. This
+   selector is more specific, so its hairline beats that rule's
+   box-shadow: none.) */
+thead.sticky-top { background-color: transparent; }
+thead.sticky-top th {
+    box-shadow: inset 0 -1px 0 var(--bs-border-color-translucent) !important;
+}
+
+.list-group {
+    --bs-list-group-bg: var(--ap-canvas);
+    --bs-list-group-border-color: var(--bs-border-color-translucent);
+    --bs-list-group-active-bg: var(--ap-primary);
+    --bs-list-group-active-border-color: var(--ap-primary);
+    border-radius: var(--ap-radius-lg);
+}
+
+.accordion {
+    --bs-accordion-bg: var(--ap-canvas);
+    --bs-accordion-border-color: var(--bs-border-color-translucent);
+    --bs-accordion-border-radius: var(--ap-radius-lg);
+    --bs-accordion-inner-border-radius: calc(var(--ap-radius-lg) - 1px);
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-active-color: var(--ap-ink);
+}
+
+.badge {
+    border-radius: var(--ap-radius-pill);
+    font-weight: 600;
+    letter-spacing: -0.12px;
+}
+
+.alert {
+    border-radius: var(--ap-radius-lg);
+    border: none;
+}
+
+.progress {
+    border-radius: var(--ap-radius-pill);
+    background-color: var(--bs-secondary-bg);
+}
+.progress-bar { background-color: var(--ap-primary); }
+
+/* =========================================================
+   Navigation: frosted sticky bars, quiet tabs
+   ========================================================= */
+/* Frosted surfaces: sticky bars, mobile nav, dropdowns, sticky table headers */
+.frosted,
+.sticky-top-nav,
+.lubelogger-navbar-container,
+.lubelogger-mobile-nav,
+.dropdown-menu,
+thead.sticky-top th {
+    background-color: var(--ap-frost) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: none !important;
+}
+
+.nav-link {
+    color: var(--ap-ink);
+    letter-spacing: -0.224px;
+}
+.nav-link:hover,
+.nav-link:focus { color: var(--ap-primary); }
+
+.nav-tabs {
+    --bs-nav-tabs-border-color: var(--bs-border-color-translucent);
+    --bs-nav-tabs-link-active-bg: transparent;
+    --bs-nav-tabs-link-active-border-color: transparent;
+    --bs-nav-tabs-link-hover-border-color: transparent;
+}
+.nav-tabs .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--bs-secondary-color);
+}
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+    color: var(--ap-ink);
+    border-bottom-color: var(--ap-ink);
+    font-weight: 600;
+}
+
+/* Ink and canvas swap per mode, so this works in light and dark */
+.nav-pills {
+    --bs-nav-pills-border-radius: var(--ap-radius-pill);
+    --bs-nav-pills-link-active-bg: var(--ap-ink);
+    --bs-nav-pills-link-active-color: var(--ap-canvas);
+}
+
+.lubelogger-tab.active,
+.lubelogger-tab .nav-link.active { color: var(--ap-ink); }
+
+.pagination {
+    --bs-pagination-border-radius: var(--ap-radius-pill);
+    --bs-pagination-active-bg: var(--ap-primary);
+    --bs-pagination-active-border-color: var(--ap-primary);
+    --bs-pagination-color: var(--ap-primary);
+    --bs-pagination-hover-color: var(--ap-primary);
+    --bs-pagination-focus-box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+
+/* Vehicle detail tabs: breathing room below the tab content */
+.vehicleTabPane div.row.vehicleDetailTabContainer.flex-grow-1 {
+    padding-bottom: 25px;
+}
+
+/* Planner swimlanes read as parchment columns with white cards */
+.swimlane {
+    background-color: var(--bs-secondary-bg-subtle);
+    border-radius: var(--ap-radius-lg);
+    border: none;
+}
+
+/* Tooltips and popovers */
+.tooltip {
+    --bs-tooltip-bg: #1d1d1f;
+    --bs-tooltip-color: #ffffff;
+    --bs-tooltip-border-radius: var(--ap-radius-sm);
+    --bs-tooltip-font-size: 0.75rem;
+}
+.popover {
+    --bs-popover-border-radius: var(--ap-radius-md);
+    --bs-popover-box-shadow: none;
+    --bs-popover-border-color: var(--bs-border-color-translucent);
+}
+
+/* Datepicker */
+.datepicker td.active,
+.datepicker td.active:hover,
+.datepicker span.active {
+    background: var(--ap-primary) !important;
+    color: #ffffff !important;
+    border-radius: var(--ap-radius-pill);
+}
+
+/* Scrollbar, quietly */
+* { scrollbar-color: rgba(var(--bs-emphasis-color-rgb), 0.25) transparent; }
+
+/* Respect reduced-motion for the press animation */
+@media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; transform: none !important; }
+}
